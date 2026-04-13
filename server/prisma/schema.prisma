@@ -1,0 +1,497 @@
+// This is your Prisma schema file for the MicroMind Base SAAS Template
+// Learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// MULTI-TENANT SAAS INFRASTRUCTURE
+// ============================================================================
+
+model Organization {
+  id              String    @id @default(uuid())
+  name            String
+  slug            String    @unique
+  logo            String?
+  settings        Json?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  // Relations
+  members             OrganizationMember[]
+  subscription        Subscription?
+  dashboards          Dashboard[]
+  reports             Report[]
+  documents           Document[]
+  chatHistory         ChatHistory[]
+  // CardSync Engine relations
+  expenseSubmissions  ExpenseSubmission[]
+  spendingPolicies    SpendingPolicy[]
+  oracleConnection    OracleConnection?
+  pipelineExecutions  PipelineExecution[]
+  
+  @@index([slug])
+  @@map("organizations")
+}
+
+model OrganizationMember {
+  id              String   @id @default(uuid())
+  organizationId  String
+  userId          String
+  role            OrgRole  @default(MEMBER)
+  createdAt       DateTime @default(now())
+  
+  // Relations
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([organizationId, userId])
+  @@index([userId])
+  @@index([organizationId])
+  @@map("organization_members")
+}
+
+model Subscription {
+  id                    String             @id @default(uuid())
+  organizationId        String             @unique
+  plan                  SubscriptionPlan   @default(FREE)
+  status                SubscriptionStatus @default(ACTIVE)
+  currentPeriodStart    DateTime
+  currentPeriodEnd      DateTime
+  cancelAtPeriodEnd     Boolean            @default(false)
+  stripeCustomerId      String?
+  stripeSubscriptionId  String?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+  
+  // Relations
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  
+  @@index([status])
+  @@index([plan])
+  @@map("subscriptions")
+}
+
+model Invitation {
+  id              String   @id @default(uuid())
+  organizationId  String
+  email           String
+  role            OrgRole  @default(MEMBER)
+  token           String   @unique
+  expiresAt       DateTime
+  acceptedAt      DateTime?
+  invitedBy       String
+  createdAt       DateTime @default(now())
+  
+  @@index([email])
+  @@index([token])
+  @@index([organizationId])
+  @@map("invitations")
+}
+
+// ============================================================================
+// CORE AUTHENTICATION & USER MANAGEMENT
+// ============================================================================
+
+model User {
+  id                    String    @id @default(uuid())
+  email                 String    @unique
+  passwordHash          String
+  displayName           String
+  role                  UserRole  @default(USER)
+  active                Boolean   @default(true)
+  currentOrganizationId String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  
+  // Relations
+  sessions              Session[]
+  passwordResetTokens   PasswordResetToken[]
+  memberships           OrganizationMember[]
+  dashboards            Dashboard[]
+  reports               Report[]
+  // CardSync Engine relations
+  submittedExpenses     ExpenseSubmission[]  @relation("SubmittedExpenses")
+  reviewedExpenses      ExpenseSubmission[]  @relation("ReviewedExpenses")
+  
+  @@index([email])
+  @@index([role])
+  @@index([currentOrganizationId])
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  
+  // Relations
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([token])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid())
+  userId    String
+  token     String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  
+  // Relations
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([token])
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("password_reset_tokens")
+}
+
+// ============================================================================
+// ANALYTICS & REPORTING
+// ============================================================================
+
+model Dashboard {
+  id              String   @id @default(uuid())
+  organizationId  String
+  userId          String
+  title           String
+  description     String?
+  sqlQuery        String?  @db.Text
+  chartConfig     Json?
+  isPublic        Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  // Relations
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([organizationId])
+  @@index([userId])
+  @@index([isPublic])
+  @@map("dashboards")
+}
+
+model Report {
+  id              String   @id @default(uuid())
+  organizationId  String
+  userId          String
+  title           String
+  description     String?
+  content         Json?
+  format          String   @default("PDF")
+  s3Path          String?
+  createdAt       DateTime @default(now())
+  
+  // Relations
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([organizationId])
+  @@index([userId])
+  @@index([createdAt])
+  @@map("reports")
+}
+
+// ============================================================================
+// DOCUMENT MANAGEMENT
+// ============================================================================
+
+model Document {
+  id              String       @id @default(uuid())
+  organizationId  String
+  title           String
+  description     String?
+  fileType        DocumentType
+  s3Path          String
+  size            Int?
+  uploadedBy      String?
+  tags            String[]     @default([])
+  metadata        Json?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  
+  // Relations
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  
+  @@index([organizationId])
+  @@index([fileType])
+  @@index([uploadedBy])
+  @@index([createdAt])
+  @@map("documents")
+}
+
+// ============================================================================
+// AI SERVICES
+// ============================================================================
+
+model ChatHistory {
+  id              String   @id @default(uuid())
+  organizationId  String
+  userId          String?
+  agentType       String
+  message         String   @db.Text
+  response        String   @db.Text
+  metadata        Json?
+  createdAt       DateTime @default(now())
+  
+  // Relations
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  
+  @@index([organizationId])
+  @@index([userId])
+  @@index([agentType])
+  @@index([createdAt])
+  @@map("chat_history")
+}
+
+// ============================================================================
+// ENUMS
+// ============================================================================
+
+enum UserRole {
+  ADMIN
+  MANAGER
+  USER
+  VIEWER
+}
+
+enum OrgRole {
+  OWNER
+  ADMIN
+  MEMBER
+  VIEWER
+}
+
+enum SubscriptionPlan {
+  FREE
+  STARTER
+  PRO
+  ENTERPRISE
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  PAST_DUE
+  CANCELED
+  TRIALING
+}
+
+enum DocumentType {
+  PDF
+  IMAGE
+  VIDEO
+  AUDIO
+  SPREADSHEET
+  DOCUMENT
+  OTHER
+}
+
+// ============================================================================
+// CARDSYNC ENGINE — EXPENSE PROCESSING
+// ============================================================================
+
+model ExpenseSubmission {
+  id                String              @id @default(uuid())
+  organizationId    String
+  employeeId        String              // Internal user ID
+  oracleEmployeeId  Int?                // Oracle EBS employee ID
+  cardSuffix        String?             // Last 4-6 digits of corporate card
+  status            ExpenseStatus       @default(PENDING)
+  
+  // Receipt OCR data
+  receiptUrl        String?             // S3 path to uploaded receipt
+  merchant          String?
+  transactionDate   DateTime?
+  amount            Decimal?            @db.Decimal(15, 2)
+  taxAmount         Decimal?            @db.Decimal(15, 2)
+  currency          String?             @db.VarChar(3)
+  category          String?             // Expense category
+  ocrConfidence     Float?              // OCR extraction confidence score
+  
+  // Oracle matching results
+  oracleTrxId       Int?                // AP_CREDIT_CARD_TRXNS_ALL.trx_id
+  matchStatus       MatchStatus?
+  matchCandidates   Json?               // For multi-match: array of candidate trx
+  
+  // Validation results
+  currencyValid     Boolean?
+  employeeActive    Boolean?
+  policyStatus      PolicyStatus?
+  ledgerId          Int?
+  
+  // Tax results
+  taxValid          Boolean?
+  recoverableTax    Decimal?            @db.Decimal(15, 2)
+  nonRecoverableTax Decimal?            @db.Decimal(15, 2)
+  
+  // Expense report output
+  expenseReportId   String?
+  workflowStatus    WorkflowStatus?
+  
+  // Exception handling
+  exceptionType     ExceptionType?
+  exceptionReason   String?
+  reviewedBy        String?
+  reviewedAt        DateTime?
+  reviewNotes       String?
+  retryCount        Int                 @default(0)
+  
+  // Audit
+  pipelineLog       Json?               // Full agent-by-agent execution log
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  
+  // Relations
+  organization      Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  submitter         User                @relation("SubmittedExpenses", fields: [employeeId], references: [id])
+  reviewer          User?               @relation("ReviewedExpenses", fields: [reviewedBy], references: [id])
+  pipelineExecutions PipelineExecution[]
+  
+  @@index([organizationId])
+  @@index([employeeId])
+  @@index([status])
+  @@index([matchStatus])
+  @@index([exceptionType])
+  @@index([createdAt])
+  @@map("expense_submissions")
+}
+
+model SpendingPolicy {
+  id                String              @id @default(uuid())
+  organizationId    String
+  name              String              // e.g. "Travel Policy", "Meals Policy"
+  merchantCategory  String?             // e.g. "AIRLINES", "RESTAURANTS"
+  maxAmount         Decimal?            @db.Decimal(15, 2)
+  currency          String?             @db.VarChar(3)
+  requiresApproval  Boolean             @default(false)
+  isActive          Boolean             @default(true)
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  
+  // Relations
+  organization      Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  
+  @@index([organizationId])
+  @@index([merchantCategory])
+  @@index([isActive])
+  @@map("spending_policies")
+}
+
+model OracleConnection {
+  id                String              @id @default(uuid())
+  organizationId    String              @unique
+  host              String              // Connection host
+  port              Int                 @default(1521)
+  serviceName       String              // Oracle service/SID
+  username          String              // Oracle username
+  status            ConnectionStatus    @default(UNTESTED)
+  lastTestedAt      DateTime?
+  lastError         String?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  
+  // Relations
+  organization      Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  
+  @@map("oracle_connections")
+}
+
+model PipelineExecution {
+  id                String              @id @default(uuid())
+  organizationId    String
+  submissionId      String
+  agentName         String              // "ocr_extraction", "transaction_matching", etc.
+  agentOrder        Int                 // 1-7
+  status            AgentStatus         @default(RUNNING)
+  input             Json?
+  output            Json?
+  errorType         String?
+  errorMessage      String?
+  durationMs        Int?
+  createdAt         DateTime            @default(now())
+  
+  // Relations
+  organization      Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  submission        ExpenseSubmission   @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  
+  @@index([organizationId])
+  @@index([submissionId])
+  @@index([agentName])
+  @@index([createdAt])
+  @@map("pipeline_executions")
+}
+
+// ============================================================================
+// CARDSYNC ENGINE ENUMS
+// ============================================================================
+
+enum ExpenseStatus {
+  PENDING           // Uploaded, not yet processed
+  PROCESSING        // Pipeline running
+  OCR_REVIEW        // Low OCR confidence, awaiting user confirmation
+  MATCHED           // Card transaction matched
+  MULTI_MATCH       // Multiple matches, awaiting user selection
+  VALIDATED         // All validations passed
+  SUBMITTED         // Submitted to Oracle OIE
+  APPROVED          // Workflow approved in Oracle
+  REJECTED          // Workflow rejected
+  MANUAL_REVIEW     // Exception — needs human review
+  FAILED            // Pipeline failure
+}
+
+enum MatchStatus {
+  MATCHED
+  NO_MATCH
+  MULTI_MATCH
+}
+
+enum PolicyStatus {
+  VALID
+  POLICY_BREACH
+  PENDING_REVIEW
+}
+
+enum WorkflowStatus {
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+}
+
+enum ExceptionType {
+  DUPLICATE_RECEIPT
+  NO_CARD_MATCH
+  MULTI_MATCH
+  POLICY_VIOLATION
+  LOW_CONFIDENCE_OCR
+  CURRENCY_MISMATCH
+  INACTIVE_EMPLOYEE
+  TAX_VALIDATION_FAILED
+  LEDGER_ACCESS_DENIED
+}
+
+enum ConnectionStatus {
+  UNTESTED
+  CONNECTED
+  FAILED
+}
+
+enum AgentStatus {
+  RUNNING
+  COMPLETED
+  FAILED
+  SKIPPED
+}

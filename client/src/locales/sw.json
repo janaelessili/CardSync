@@ -1,0 +1,899 @@
+{
+    "nav": {
+        "dashboard": "Dashibodi",
+        "automation": "Otomatiki",
+        "copilots": "Wasaidizi",
+        "documents": "Nyaraka",
+        "analytics": "Uchambuzi",
+        "dashboards": "Dashibodi",
+        "reportBot": "Roboti ya Ripoti",
+        "reportsExplorer": "Kichunguzi cha Ripoti",
+        "settings": "Mipangilio",
+        "documentation": "Nyaraka",
+        "campus": "Kampasi",
+        "teamSync": "TeamSync",
+        "projects": "Miradi",
+        "tasks": "Kazi",
+        "team": "Timu",
+        "customers": "Wateja",
+        "expenseProcessing": "Usindikaji wa Gharama",
+        "submitExpense": "Wasilisha Gharama",
+        "myExpenses": "Gharama Zangu",
+        "allSubmissions": "Mawasilisho Yote",
+        "reviewCompliance": "Ukaguzi na Ufuasi",
+        "exceptionQueue": "Exception Queue",
+        "auditTrail": "Ufuatiliaji wa Ukaguzi",
+        "configuration": "Usanidi",
+        "spendingPolicies": "Sera za Matumizi",
+        "oracleConnection": "Muunganisho wa Oracle",
+        "expensePipeline": "Expense Pipeline",
+        "reports": "Ripoti",
+        "expenseInsights": "Uchanganuzi wa Gharama",
+        "expensePolicies": "Sera za Gharama"
+    },
+    "copilots": {
+        "title": "Wasaidizi",
+        "subtitle": "Wasaidizi wa AI"
+    },
+    "home": {
+        "welcome": "Karibu",
+        "subtitle": "Hii ni muhtasari wako wa TeamSync kwa leo.",
+        "kpis": {
+            "activeTasks": "Kazi Hai",
+            "myTasks": "Kazi Zangu Wazi",
+            "overdue": "Zimechelewa",
+            "completionRate": "Kiwango cha Kukamilika"
+        },
+        "upcomingTasks": {
+            "title": "Kazi Zangu Zijazo",
+            "empty": "Umekamilisha kila kitu! Hakuna kazi zinazongoja.",
+            "overdue": "Imechelewa",
+            "viewAll": "Tazama Kazi Zote",
+            "dueToday": "Leo Ndiyo Siku",
+            "noDueDate": "Hakuna tarehe"
+        },
+        "recentActivity": {
+            "title": "Shughuli za Hivi Karibuni",
+            "empty": "Hakuna shughuli za hivi karibuni."
+        },
+        "quickActions": {
+            "title": "Vitendo vya Haraka",
+            "viewDashboards": "Tazama Dashibodi",
+            "newProject": "Mradi Mpya",
+            "viewTasks": "Tazama Kazi",
+            "askCopilot": "Uliza Msaidizi"
+        }
+    },
+    "projects": {
+        "title": "Miradi",
+        "subtitle": "Simamia miradi ya timu yako na ufuatilie maendeleo",
+        "create": "Mradi Mpya",
+        "searchPlaceholder": "Tafuta miradi...",
+        "allStatuses": "Hali Zote",
+        "noProjects": "Hakuna miradi bado. Unda mradi wako wa kwanza.",
+        "confirmArchive": "Una uhakika unataka kuhifadhi mradi huu?",
+        "archive": "Hifadhi",
+        "progress": "Maendeleo",
+        "kanban": "Bodi",
+        "list": "Orodha",
+        "notFound": "Mradi haujapatikana",
+        "status": {
+            "active": "Hai",
+            "onHold": "Imesimamishwa",
+            "completed": "Imekamilika",
+            "archived": "Imehifadhiwa"
+        },
+        "form": {
+            "name": "Jina la Mradi",
+            "namePlaceholder": "mfano: Upya wa Tovuti",
+            "description": "Maelezo",
+            "descriptionPlaceholder": "Maelezo mafupi ya mradi...",
+            "color": "Rangi"
+        }
+    },
+    "tasks": {
+        "title": "Kazi",
+        "subtitle": "Kazi {{count}} kwa jumla",
+        "create": "Kazi Mpya",
+        "searchPlaceholder": "Tafuta kazi...",
+        "myTasks": "Kazi Zangu",
+        "allTasks": "Kazi Zote",
+        "allStatuses": "Hali Zote",
+        "allPriorities": "Vipaumbele Vyote",
+        "allTypes": "Aina Zote",
+        "noTasks": "Hakuna kazi zilizopatikana",
+        "noDescription": "Hakuna maelezo yaliyotolewa",
+        "confirmDelete": "Una uhakika unataka kufuta kazi hii?",
+        "delete": "Futa Kazi",
+        "fields": {
+            "title": "Kichwa",
+            "description": "Maelezo",
+            "status": "Hali",
+            "priority": "Kipaumbele",
+            "type": "Aina",
+            "assignee": "Mtekelezaji",
+            "dueDate": "Tarehe ya Mwisho",
+            "project": "Mradi",
+            "column": "Safu ya Bodi"
+        },
+        "form": {
+            "titlePlaceholder": "Nini kinahitaji kufanywa?",
+            "unassigned": "Haijapangiwa"
+        },
+        "priority": {
+            "critical": "Muhimu Sana",
+            "high": "Juu",
+            "medium": "Wastani",
+            "low": "Chini"
+        },
+        "type": {
+            "internal": "Ndani",
+            "customer": "Mteja"
+        },
+        "drawer": {
+            "details": "Maelezo",
+            "comments": "Maoni",
+            "activity": "Shughuli",
+            "properties": "Sifa",
+            "subtasks": "Kazi Ndogo",
+            "labels": "Lebo",
+            "addComment": "Andika maoni...",
+            "noComments": "Hakuna maoni bado",
+            "noActivity": "Hakuna shughuli zilizorekodiwa"
+        }
+    },
+    "team": {
+        "title": "Timu",
+        "subtitle": "Simamia timu, wanachama, na mzigo wa kazi",
+        "createTeam": "Timu Mpya",
+        "deleteTeam": "Futa Timu",
+        "addMember": "Ongeza Mwanachama",
+        "selectMember": "Chagua mwanachama...",
+        "members": "Wanachama",
+        "noMembers": "Hakuna wanachama bado",
+        "noTeams": "Hakuna timu zilizoundwa bado",
+        "confirmDelete": "Una uhakika unataka kufuta timu hii?",
+        "tabs": {
+            "teams": "Timu",
+            "workload": "Mzigo wa Kazi"
+        },
+        "form": {
+            "name": "Jina la Timu",
+            "description": "Maelezo",
+            "color": "Rangi"
+        },
+        "workload": {
+            "teamSize": "Ukubwa wa Timu",
+            "activeTasks": "Kazi Hai",
+            "avgLoad": "Mzigo wa Wastani",
+            "distribution": "Ugawaji wa Mzigo",
+            "overloaded": "Imezidiwa",
+            "balanced": "Imesawazishwa",
+            "underloaded": "Mzigo Mdogo"
+        }
+    },
+    "customers": {
+        "title": "Wateja",
+        "subtitle": "Wateja {{count}} wamesajiliwa",
+        "create": "Mteja Mpya",
+        "edit": "Hariri Mteja",
+        "searchPlaceholder": "Tafuta wateja...",
+        "noCustomers": "Hakuna wateja bado. Ongeza mteja wako wa kwanza.",
+        "confirmDeactivate": "Una uhakika unataka kuzima mteja huyu?",
+        "tasks": "kazi",
+        "form": {
+            "name": "Jina",
+            "company": "Kampuni",
+            "email": "Barua pepe",
+            "phone": "Simu",
+            "notes": "Maelezo"
+        }
+    },
+    "notifications": {
+        "title": "Arifa",
+        "markAllRead": "Weka zote kama zilizosomwa",
+        "empty": "Hakuna arifa"
+    },
+    "dashboardsPage": {
+        "cockpit": "Kituo cha Akili",
+        "title": "Dashibodi za Uchambuzi",
+        "welcome": "Karibu tena, {{name}}. Hapa ni maoni yako ya uchambuzi.",
+        "createDashboard": "Unda Dashibodi",
+        "searchPlaceholder": "Tafuta Tabaka za Akili...",
+        "syncing": "Inasawazisha Tabaka za Akili...",
+        "noDescription": "Hakuna maelezo",
+        "empty": {
+            "title": "Hakuna Dashibodi",
+            "subtitle": "Bado haujaunda maoni yoyote ya uchambuzi wa AI.",
+            "create": "Unda Tabaka Yako ya Kwanza"
+        },
+        "confirmDelete": "Una uhakika unataka kufuta dashibodi hii?",
+        "form": {
+            "badge": "Kipengele cha Mfumo",
+            "createTitle": "Tabaka Mpya ya Akili",
+            "editTitle": "Hariri Tabaka ya Akili",
+            "dashboardTitle": "Kichwa cha Dashibodi",
+            "titlePlaceholder": "mfano: Mkusanyiko wa Mauzo ya Kimkakati",
+            "executiveDescription": "Maelezo ya Utendaji",
+            "descriptionPlaceholder": "Eleza lengo la uchambuzi...",
+            "visualBranding": "Uonekano wa Chapa (Jalada)",
+            "selectMedia": "Chagua media",
+            "orDragDrop": "au buruta na udondoshe",
+            "uploadHint": "INASAIDIA: PNG, JPG • UPEO 5MB",
+            "enterpriseVisibility": "Uonekano wa Biashara (Umma)",
+            "aiConfig": "Usanidi wa Sehemu ya Mwisho ya AI",
+            "queryGenerator": "Kizalishaji Hoja (Njia)",
+            "executionEngine": "Injini ya Utekelezaji (API)",
+            "autoSync": "Mzunguko wa Kusawazisha (Dak)",
+            "realtime": "Wakati Halisi (Chaguo-msingi)",
+            "backToCockpit": "Rudi Kituoni",
+            "deploy": "Tumia Tabaka ya Intel",
+            "deploying": "Inatumika...",
+            "errors": {
+                "titleRequired": "Kichwa kinahitajika",
+                "createFailed": "Imeshindwa kuunda dashibodi"
+            }
+        }
+    },
+    "reportsExplorer": {
+        "title": "Kichunguzi cha Ripoti",
+        "subtitle": "Fikia na utengeneze ripoti kamili",
+        "selectReport": "Chagua Ripoti",
+        "chooseReport": "-- Chagua Ripoti --",
+        "parameters": "Vigezo vya Ripoti",
+        "execute": "Tekeleza Ripoti",
+        "executing": "Inatekelezwa...",
+        "results": "Matokeo ya Ripoti",
+        "recordsFound": "rekodi zimepatikana",
+        "exportCsv": "Hamisha CSV",
+        "noData": "Hakuna data inayopatikana.",
+        "summaryView": "Muhtasari",
+        "detailedView": "Maelezo Kamili",
+        "recentlyGenerated": "Zilizoundwa Hivi Karibuni",
+        "columns": {
+            "reportName": "Jina la Ripoti",
+            "date": "Tarehe",
+            "generatedBy": "Imeundwa Na",
+            "action": "Kitendo"
+        }
+    },
+    "reportBot": {
+        "title": "Roboti ya Ripoti",
+        "subtitle": "Uundaji na uchambuzi wa ripoti kwa AI"
+    },
+    "aiChat": {
+        "title": "Msaidizi wa AI",
+        "newChat": "Mazungumzo Mapya",
+        "context": {
+            "title": "Mipangilio ya Muktadha",
+            "scope": "Upeo",
+            "mode": "Hali",
+            "scopes": {
+                "visitAudit": "Ukaguzi wa Ziara",
+                "collections": "Makusanyo",
+                "weeklyPlanning": "Mpango wa Wiki",
+                "dailyActions": "Vitendo vya Kila Siku",
+                "general": "Swali la Kawaida"
+            },
+            "modes": {
+                "conversation": "Mazungumzo",
+                "reports": "Ripoti",
+                "analysis": "Uchambuzi"
+            }
+        },
+        "welcome": {
+            "title": "Karibu kwa Msaidizi wa AI",
+            "startBlank": "Anza Mazungumzo Tupu"
+        },
+        "history": {
+            "title": "Historia ya Mazungumzo",
+            "untitled": "Mazungumzo Yasiyo na Jina",
+            "delete": "Futa",
+            "rename": "Badilisha Jina",
+            "confirmDelete": "Futa mazungumzo haya?"
+        },
+        "input": {
+            "placeholder": "Andika ujumbe wako...",
+            "send": "Tuma"
+        },
+        "messages": {
+            "greeting": "Niko tayari kusaidia na {{context}} katika hali ya {{mode}}.",
+            "welcomeBack": "Karibu tena! Tuendelee na {{context}}.",
+            "thinking": "Inafikiria...",
+            "error": "Kitu kimekwenda vibaya. Tafadhali jaribu tena.",
+            "serverError": "Seva haipatikani kwa sasa.",
+            "networkError": "Kosa la mtandao. Angalia muunganisho wako.",
+            "visualization": "Hii ni picha ya data yako.",
+            "loadingImage": "Inapakia picha...",
+            "imageError": "Imeshindwa kupakia picha: {{error}}"
+        },
+        "prompts": {
+            "conversation": {
+                "recent": "Shughuli za Hivi Karibuni",
+                "team": "Muhtasari wa Timu",
+                "risk": "Tathmini ya Hatari"
+            },
+            "reports": {
+                "visits": "Ripoti za Ziara"
+            },
+            "analysis": {
+                "trends": "Uchambuzi wa Mwenendo"
+            },
+            "weeklyPlanning": {
+                "aging": "Uchambuzi wa Umri",
+                "balance": "Muhtasari wa Salio",
+                "efficiency": "Ripoti ya Ufanisi",
+                "gap": "Uchambuzi wa Pengo",
+                "location": "Muhtasari wa Mahali"
+            },
+            "dailyActions": {
+                "progress": "Maendeleo ya Kila Siku",
+                "cash": "Makusanyo ya Pesa Taslimu",
+                "closed": "Akaunti Zilizofungwa",
+                "compliance": "Ukaguzi wa Utiifu",
+                "efficiency": "Vipimo vya Ufanisi",
+                "reschedule": "Ziara Zilizopangwa Upya",
+                "risk": "Tahadhari za Hatari",
+                "stalled": "Vitendo Vilivyosimama"
+            }
+        }
+    },
+    "documents": {
+        "title": "Maktaba ya Nyaraka",
+        "subtitle": "Vinjari na usimamie nyaraka, picha na vyombo vya habari",
+        "filters": {
+            "collector": "Mkusanyaji",
+            "allCollectors": "Wakusanyaji Wote",
+            "startDate": "Tarehe ya Kuanza",
+            "endDate": "Tarehe ya Mwisho",
+            "mediaType": "Aina ya Media",
+            "allTypes": "Aina Zote",
+            "search": "Tafuta",
+            "searchPlaceholder": "Tafuta kwa jina la mteja..."
+        },
+        "stats": {
+            "found": "nyaraka zimepatikana"
+        },
+        "empty": {
+            "title": "Hakuna Nyaraka Zilizopatikana",
+            "subtitle": "Jaribu kubadilisha vichujio."
+        },
+        "mediaTypes": {
+            "photo": "Picha",
+            "sitePhoto": "Picha ya Eneo",
+            "voiceNote": "Ujumbe wa Sauti",
+            "siteEvaluation": "Tathmini ya Eneo"
+        },
+        "outcomes": {
+            "SUCCESS_PAYMENT": "Malipo Yamepokelewa",
+            "PTP": "Ahadi ya Malipo",
+            "CLIENT_UNAVAILABLE": "Mteja Hapatikani",
+            "FAILURE_NO_CONTACT": "Hakuna Mawasiliano",
+            "REJECTED": "Imekataliwa"
+        },
+        "table": {
+            "dateTime": "Tarehe na Saa",
+            "customer": "Mteja",
+            "collector": "Mkusanyaji",
+            "mediaType": "Aina ya Media",
+            "outcome": "Matokeo",
+            "gpsStatus": "Hali ya GPS",
+            "actions": "Vitendo",
+            "download": "Pakua"
+        }
+    },
+    "campus": {
+        "heroTitle": "Kampasi ya MicroMind",
+        "heroSubtitle": "Jifunze kujenga na AI — iwe wewe ni mwanafunzi unayegundua mawakala, msanidi anayeendelea, au mwanzilishi anayezindua mradi wako unaofuata.",
+        "sectionTitle": "Utapata Nini kutoka Kampasi",
+        "sectionSubtitle": "Nyenzo tatu zilizolenga, kila moja imeundwa kukupeleka kutoka kujifunza hadi kujenga bidhaa halisi.",
+        "contactTitle": "Wasiliana Nasi",
+        "contactSubtitle": "Wasiliana kupitia mojawapo ya njia hizi — tungependa kusikia kutoka kwako.",
+        "directContact": "Mawasiliano ya Moja kwa Moja",
+        "followUs": "Tufuate",
+        "email": "Barua Pepe",
+        "website": "Tovuti",
+        "discordCommunity": "Jamii ya Discord",
+        "joinDiscord": "Jiunge na Discord",
+        "comingSoon": "Inakuja Hivi Karibuni",
+        "tracks": {
+            "aiAgent": {
+                "title": "Mjenzi wa Wakala wa AI",
+                "subtitle": "Nyenzo 2 Maalum",
+                "audience": "Wanafunzi na Wahitimu",
+                "bullet1": "Jifunze kujenga mawakala wa AI wenye akili kutoka mwanzo",
+                "bullet2": "Kuwa bingwa wa uhandisi wa maagizo na mifumo ya uratibu",
+                "bullet3": "Fanya kazi na mifumo ya mawakala wengi ya ulimwengu halisi",
+                "bullet4": "Imeundwa kwa wanafunzi wa chuo kikuu cha SC na wahitimu"
+            },
+            "fullStack": {
+                "title": "Mhandisi wa Full Stack na AI",
+                "subtitle": "Maendeleo ya Kasi",
+                "audience": "Wasanidi",
+                "bullet1": "Jenga programu zilizo tayari kwa uzalishaji kwa kasi isiyo na kifani",
+                "bullet2": "Kuwa bingwa wa mtiririko wa maendeleo unaoongozwa na AI",
+                "bullet3": "Ujuzi kamili wa teknolojia: React, Node.js, PostgreSQL",
+                "bullet4": "Tumia bidhaa halisi za SAAS kwa kutumia kiolezo cha MicroMind"
+            },
+            "founder": {
+                "title": "Njia ya Haraka ya Mwanzilishi",
+                "subtitle": "Kutoka Wazo hadi Bidhaa",
+                "audience": "Waanzilishi",
+                "bullet1": "Jenga programu yako, tovuti, na nyenzo za masoko kwa AI",
+                "bullet2": "Hakuhitajiki ujuzi mkubwa wa kiufundi",
+                "bullet3": "Zindua haraka — boresha shughuli za ndani za startup yako",
+                "bullet4": "Kwa waanzilishi wa kiufundi na wasio wa kiufundi"
+            }
+        }
+    },
+    "docs": {
+        "heroTitle": "Nyaraka",
+        "heroSubtitle": "Kila unachohitaji kupeleka, kupanua na kumiliki YourApp by MicroMind.",
+        "searchPlaceholder": "Tafuta nyaraka...",
+        "backToHub": "Nyaraka zote",
+        "breadcrumbHub": "Nyaraka",
+        "loading": "Inapakia nyaraka...",
+        "notFound": "Hati Haijapatikana",
+        "notFoundDesc": "Hati unayoitafuta haipo.",
+        "loadError": "Imeshindwa Kupakia",
+        "loadErrorDesc": "Haikuweza kupakia hati hii. Tafadhali jaribu tena.",
+        "comingSoon": "Inakuja Hivi Karibuni",
+        "document": "hati",
+        "documents": "nyaraka",
+        "aiTipTitle": "Unatumia msaidizi wa AI wa programu?",
+        "aiTipDesc": "Mfanye AI yako isome .ai/constitution.md mwanzoni mwa kila kikao kwa kufuata moja kwa moja viwango vya SDK, mandhari na tenanti nyingi.",
+        "categories": {
+            "gettingStarted": "Kuanza",
+            "gettingStartedDesc": "Mwongozo wa kuanza haraka, usanidi na maagizo ya kupeleka programu yako.",
+            "frontendSdk": "SDK ya Frontend",
+            "frontendSdkDesc": "Maktaba ya vipengele V4, mandhari ya Executive Gold na ubinafsishaji.",
+            "backendSdk": "SDK ya Backend",
+            "backendSdkDesc": "SDK ya seva yenye huduma 9, middleware, vidhibiti na visaidizi vya hifadhidata.",
+            "aiIntegration": "Muunganisho wa AI",
+            "aiIntegrationDesc": "Mawakala wa MicroMind Core AI, usanidi wa Co-Pilot na ruwaza za uendeshaji.",
+            "saasFeatures": "Huduma za SAAS",
+            "saasFeaturesDesc": "Tenanti nyingi, usajili, vipimo, usimamizi wa timu na malipo.",
+            "deployment": "Kupeleka",
+            "deploymentDesc": "Miongozo ya kupeleka uzalishaji kwa Vercel, AWS, Digital Ocean na VPS.",
+            "exampleApps": "Programu za Mfano",
+            "exampleAppsDesc": "MicroApps halisi zilizojengwa na kiolezo hiki — jifunze kwa mfano.",
+            "goToMarket": "Kufikia Soko",
+            "goToMarketDesc": "Tengeneza tovuti, vipeperushi vya mauzo na nyenzo za masoko kwa maagizo ya AI.",
+            "i18n": "Utaifishaji",
+            "i18nDesc": "Msaada wa lugha nyingi, mipangilio ya RTL, na kuongeza lugha mpya.",
+            "sdkGallery": "Mkusanyiko wa SDK",
+            "sdkGalleryDesc": "Mkusanyiko wa kuona wa kila kipengele cha SDK na hakiki za moja kwa moja."
+        },
+        "items": {
+            "quickStart": "Kuanza Haraka",
+            "quickStartDesc": "Mwongozo wa kupeleka kwa msaada wa AI wa hatua 10.",
+            "setup": "Mwongozo wa Usanidi",
+            "setupDesc": "Ufungaji wa kina hatua kwa hatua na mahitaji na utatuzi.",
+            "deployInstructions": "Maagizo ya Kupeleka",
+            "deployInstructionsDesc": "Maagizo ya kupeleka yaliyoandaliwa kwa AI kwa mazingira mapya.",
+            "readme": "README",
+            "readmeDesc": "Muhtasari wa mradi, huduma, teknolojia na rejea ya haraka.",
+            "v4Sdk": "Rejea ya V4 SDK",
+            "v4SdkDesc": "Rejea kamili ya vipengele yenye props, ruwaza na mifano.",
+            "branding": "Mwongozo wa Chapa",
+            "brandingDesc": "Badilisha alama, rangi, fonti na mandhari ya Executive Gold.",
+            "backendSdk": "Mwongozo wa SDK ya Backend",
+            "backendSdkDesc": "Huduma 9, middleware 8, vidhibiti, vathibitishaji na visaidizi vya DB.",
+            "aiAgents": "Mwongozo wa Mawakala wa AI",
+            "aiAgentsDesc": "Orodha kamili ya mawakala, usanifu na kuanza haraka kwa huduma za AI.",
+            "saas": "Usanifu wa SAAS",
+            "saasDesc": "Tenanti nyingi, utengaji wa data, usajili, vipimo na malipo.",
+            "deployment": "Mwongozo wa Kupeleka",
+            "deploymentDesc": "Chaguo 4 za mwenyeji na CI/CD, usalama, ufuatiliaji na uhifadhi.",
+            "exCreditControl": "Udhibiti wa Mkopo",
+            "exCreditControlDesc": "Shughuli za ukusanyaji, alama ya hatari na maamuzi ya mkopo ya wakati halisi.",
+            "exOrderCycle": "Mzunguko wa Agizo",
+            "exOrderCycleDesc": "Usindikaji wa maagizo ya ununuzi, uhifadhi wa hesabu na shughuli za AI.",
+            "exOtax": "OTax",
+            "exOtaxDesc": "Utiifu wa VAT ya Misri na maeneo 44 ya API yanayolingana na ETA.",
+            "exTeamSync": "TeamSync",
+            "exTeamSyncDesc": "Ushirikiano wa timu na miradi, kazi, bodi za Kanban na CRM.",
+            "exOracleEbs": "Muunganisho wa Oracle ERP",
+            "exOracleEbsDesc": "Mtiririko wa data wa ETL, ramani ya pesa mbili na upatanishi wa ERP.",
+            "extendingApp": "Kupanua Programu Yako",
+            "extendingAppDesc": "Mfuatano wa maagizo ya AI kuunda MVP yako na kuipanua ukurasa kwa ukurasa.",
+            "websiteMarketing": "Tovuti na Masoko",
+            "websiteMarketingDesc": "Tengeneza tovuti, machapisho ya masoko ya lugha nyingi na maudhui ya matangazo.",
+            "salesFlyers": "Vipeperushi vya Mauzo",
+            "salesFlyersDesc": "Buni vipeperushi vya A4 vilivyo tayari kuchapishwa kwa muundo wa Executive Gold."
+        }
+    },
+    "settings": {
+        "title": "Mipangilio",
+        "subtitle": "Dhibiti akaunti yako, shirika na usajili",
+        "tabs": {
+            "profile": "Wasifu",
+            "appearance": "Muonekano",
+            "organization": "Shirika",
+            "team": "Timu",
+            "subscription": "Usajili"
+        },
+        "profile": {
+            "title": "Taarifa za Wasifu",
+            "displayName": "Jina la Kuonyeshwa",
+            "email": "Barua pepe",
+            "notifications": "Arifa",
+            "pushNotifications": "Arifa za Push",
+            "pushDescription": "Pokea arifa kuhusu masasisho muhimu",
+            "security": "Usalama",
+            "twoFactor": "Uthibitisho wa Hatua Mbili",
+            "twoFactorDescription": "Ongeza safu ya ziada ya usalama kwa akaunti yako",
+            "changePassword": "Badilisha Nenosiri",
+            "saveChanges": "Hifadhi Mabadiliko",
+            "saved": "Mipangilio imehifadhiwa kwa mafanikio!"
+        },
+        "appearance": {
+            "title": "Muonekano",
+            "theme": "Mandhari",
+            "themeDescription": "Chagua mpango wa rangi unaopendelea",
+            "light": "Mwanga",
+            "dark": "Giza",
+            "language": "Lugha"
+        },
+        "organization": {
+            "title": "Maelezo ya Shirika",
+            "name": "Jina la Shirika",
+            "slug": "Kitambulisho (URL)",
+            "yourRole": "Jukumu Lako",
+            "members": "Wanachama",
+            "saveOrganization": "Hifadhi Shirika",
+            "saving": "Inahifadhi...",
+            "updated": "Shirika limesasishwa!",
+            "loading": "Inapakia shirika..."
+        },
+        "teamTab": {
+            "inviteTitle": "Alika Mwanachama",
+            "emailLabel": "Anwani ya Barua Pepe",
+            "emailPlaceholder": "mwenzako@example.com",
+            "sendInvite": "Tuma Mwaliko",
+            "sending": "Inatuma...",
+            "copied": "Imenakiliwa!",
+            "copy": "Nakili",
+            "membersTitle": "Wanachama wa Timu",
+            "noMembers": "Hakuna wanachama wa timu waliopatikana",
+            "pendingTitle": "Mialiko Inayosubiri",
+            "expired": "Imeisha muda",
+            "expires": "Inaisha",
+            "removeMember": "Ondoa {{name}} kutoka shirika?",
+            "revokeInvite": "Batilisha mwaliko"
+        },
+        "subscription": {
+            "title": "Matumizi ya Rasilimali",
+            "planActive": "Hai",
+            "free": "Bure",
+            "custom": "Maalum",
+            "perMonth": "/mwezi",
+            "upgradeTitle": "Boresha Mpango Wako",
+            "upgradeDescription": "Unahitaji rasilimali zaidi? Boresha ili kufungua vikomo vya juu na vipengele vya premium.",
+            "upgradeButton": "Boresha Mpango",
+            "upgradeSoon": "Ujumuishaji wa Stripe unakuja hivi karibuni! Wasiliana na msaada ili kuboresha.",
+            "loading": "Inapakia taarifa za usajili..."
+        },
+        "roles": {
+            "owner": "Mmiliki",
+            "admin": "Msimamizi",
+            "member": "Mwanachama",
+            "viewer": "Mtazamaji"
+        },
+        "plans": {
+            "free": "Bure",
+            "starter": "Mwanzo",
+            "pro": "Mtaalamu",
+            "enterprise": "Biashara"
+        },
+        "usage": {
+            "members": "Wanachama wa Timu",
+            "dashboards": "Dashibodi",
+            "reports": "Ripoti",
+            "storage": "Hifadhi",
+            "chatMessages": "Ujumbe wa AI"
+        }
+    },
+    "auth": {
+        "signup": {
+            "title": "Unda Akaunti Yako",
+            "fullName": "Jina Kamili",
+            "fullNamePlaceholder": "Ingiza jina lako kamili",
+            "email": "Anwani ya Barua Pepe",
+            "emailPlaceholder": "Ingiza barua pepe yako",
+            "orgName": "Jina la Shirika",
+            "orgNamePlaceholder": "Jina la kampuni au timu yako",
+            "password": "Nenosiri",
+            "passwordPlaceholder": "Unda nenosiri (herufi 6+)",
+            "confirmPassword": "Thibitisha Nenosiri",
+            "confirmPasswordPlaceholder": "Thibitisha nenosiri lako",
+            "submit": "Unda Akaunti",
+            "creating": "Inaunda akaunti...",
+            "alreadyHaveAccount": "Tayari una akaunti?",
+            "signIn": "Ingia",
+            "passwordMismatch": "Maneno ya siri hayalingani.",
+            "passwordTooShort": "Nenosiri lazima liwe na herufi 6 au zaidi.",
+            "failed": "Usajili umeshindwa. Tafadhali jaribu tena."
+        },
+        "invite": {
+            "validating": "Inathibitisha mwaliko...",
+            "expired": "Mwaliko Umeisha",
+            "expiredDescription": "Kiungo hiki cha mwaliko kimeisha muda wake. Mwombe msimamizi wa shirika atume mwaliko mpya.",
+            "invalid": "Mwaliko Batili",
+            "invalidDescription": "Kiungo hiki cha mwaliko si halali. Angalia kiungo au wasiliana na msimamizi.",
+            "goToLogin": "Nenda Kuingia",
+            "joinedTo": "Umealikwa kujiunga na",
+            "role": "Jukumu",
+            "completeRegistration": "Kamilisha Usajili",
+            "createAccount": "Unda akaunti yako ili kujiunga na timu",
+            "joinTeam": "Jiunge na Timu",
+            "joining": "Inajiunga na timu...",
+            "failed": "Imeshindwa kukubali mwaliko. Tafadhali jaribu tena."
+        },
+        "signUp": "Jisajili",
+        "noAccount": "Huna akaunti?"
+    },
+    "common": {
+        "welcome": "Karibu",
+        "logout": "Ondoka",
+        "login": "Ingia",
+        "email": "Barua pepe",
+        "password": "Nywila",
+        "rememberMe": "Nikumbuke",
+        "forgotPassword": "Umesahau nywila?",
+        "loading": "Inapakia...",
+        "error": "Kitu kimekwenda vibaya",
+        "success": "Mafanikio",
+        "save": "Hifadhi",
+        "cancel": "Ghairi",
+        "delete": "Futa",
+        "edit": "Hariri",
+        "search": "Tafuta",
+        "filter": "Chuja",
+        "add": "Ongeza",
+        "refresh": "Onyesha upya",
+        "saving": "Inahifadhi...",
+        "saveChanges": "Hifadhi Mabadiliko",
+        "comingSoon": "Inakuja hivi karibuni"
+    },
+    "cardsync": {
+        "submit": {
+            "title": "Wasilisha Gharama",
+            "subtitle": "Pakia risiti kuanza mchakato wa CardSync",
+            "uploadTitle": "Dondosha risiti yako hapa",
+            "uploadHint": "PNG, JPG, au PDF — Max 10MB",
+            "receiptDetails": "Maelezo ya Risiti",
+            "merchant": "Mfanyabiashara",
+            "merchantPlaceholder": "mfano Hoteli za Hilton",
+            "transDate": "Tarehe ya Muamala",
+            "amount": "Kiasi",
+            "taxAmount": "Kiasi cha Kodi",
+            "currency": "Sarafu",
+            "cardSuffix": "Nambari 4 za Mwisho",
+            "submitBtn": "Wasilisha Gharama",
+            "submitting": "Inawasilisha...",
+            "success": "Gharama Imewasilishwa!",
+            "successDesc": "Risiti yako imewasilishwa. Mchakato wa CardSync utaisindika hivi karibuni.",
+            "errorRequired": "Mfanyabiashara na kiasi vinahitajika"
+        },
+        "myExpenses": {
+            "title": "My Expenses",
+            "subtitle": "Track your submissions",
+            "empty": "No expenses found",
+            "emptyDesc": "Wasilisha risiti yako ya kwanza kuanza."
+        },
+        "submissions": {
+            "title": "Mawasilisho Yote",
+            "subtitle": "Tazama mawasilisho yote ya gharama katika shirika lako",
+            "empty": "Hakuna mawasilisho yaliyopatikana",
+            "emptyDesc": "Hakuna mawasilisho yanayolingana na vichujio vyako.",
+            "export": "Hamisha CSV",
+            "total": "rekodi {{count}}"
+        },
+        "exceptions": {
+            "title": "Exception Queue",
+            "subtitle": "Manual intervention required",
+            "total": "Jumla ya Istisnai",
+            "empty": "Hakuna istisnai!",
+            "emptyDesc": "Mawasilisho yote yanasindikwa kawaida.",
+            "approve": "Idhinisha",
+            "reject": "Kataa",
+            "retry": "Jaribu tena"
+        },
+        "audit": {
+            "title": "Ufuatiliaji wa Ukaguzi",
+            "subtitle": "Kumbukumbu kamili za utekelezaji wa mchakato",
+            "empty": "Hakuna rekodi za ukaguzi",
+            "emptyDesc": "Kumbukumbu za utekelezaji zitaonekana hapa.",
+            "untitled": "Isiyo na kichwa",
+            "noPipeline": "Hakuna data ya utekelezaji bado"
+        },
+        "policies": {
+            "title": "Sera za Matumizi",
+            "subtitle": "Sanidi sheria za matumizi na vikomo vya aina",
+            "add": "Ongeza Sera",
+            "edit": "Hariri Sera",
+            "new": "Sera Mpya",
+            "empty": "Hakuna sera zilizosanidiwa",
+            "emptyDesc": "Unda sera za matumizi kutekeleza vikomo.",
+            "nameLabel": "Jina la Sera",
+            "namePlaceholder": "mfano Kikomo cha Milo ya Safari",
+            "category": "Aina ya Mfanyabiashara",
+            "categoryPlaceholder": "mfano Migahawa",
+            "maxAmount": "Kiasi cha Juu",
+            "currencyLabel": "Sarafu",
+            "requiresApproval": "Inahitaji idhini ya meneja",
+            "inactive": "HAIFANYI KAZI",
+            "approvalRequired": "IDHINI",
+            "max": "upeo",
+            "noLimit": "Hakuna kikomo",
+            "disable": "Lemaza",
+            "enable": "Wezesha"
+        },
+        "oracle": {
+            "title": "Muunganisho wa Oracle",
+            "subtitle": "Sanidi na upime mipangilio ya muunganisho wa Oracle EBS",
+            "connectionStatus": "Hali ya Muunganisho",
+            "thickMode": "Hali ya Nene",
+            "thinMode": "Hali ya Nyembamba",
+            "testBtn": "Jaribu Muunganisho",
+            "testing": "Inajaribu...",
+            "testSuccess": "Muunganisho umefanikiwa!",
+            "testFailed": "Muunganisho umeshindwa",
+            "serverVersion": "Seva",
+            "configTitle": "Usanidi wa Muunganisho",
+            "host": "Mwenyeji / Anwani ya IP",
+            "port": "Bandari",
+            "serviceName": "Jina la Huduma",
+            "username": "Jina la Mtumiaji",
+            "securityNote": "Nywila inaingizwa kutoka kwa tofauti ya mazingira ya ORACLE_PASSWORD.",
+            "thickModeRequired": "Oracle Instant Client Inahitajika",
+            "thickModeDesc": "Mfumo huu unatumia usimbaji wa NNE unaohitaji hali ya nene.",
+            "status": {
+                "connected": "Imeunganishwa",
+                "failed": "Imeshindwa",
+                "untested": "Haijajaribiwa"
+            }
+        },
+        "status": {
+            "pending": "Inasubiri",
+            "processing": "Inasindika",
+            "ocr_review": "Ukaguzi wa OCR",
+            "matched": "Imelingana",
+            "multi_match": "Ulinganifu Nyingi",
+            "validated": "Imethibitishwa",
+            "submitted": "Imewasilishwa",
+            "approved": "Imeidhibishwa",
+            "rejected": "Imekataliwa",
+            "manual_review": "Ukaguzi wa Mikono",
+            "failed": "Imeshindwa"
+        },
+        "filters": {
+            "allStatuses": "Hali Zote",
+            "allTypes": "Aina Zote za Istisnai"
+        },
+        "table": {
+            "date": "Tarehe",
+            "merchant": "Mfanyabiashara",
+            "amount": "Kiasi",
+            "status": "Hali",
+            "matchStatus": "Ulinganifu",
+            "employee": "Mfanyakazi",
+            "exception": "Istisnai"
+        },
+        "pagination": {
+            "page": "Ukurasa {{page}}"
+        },
+        "agent": {
+            "ocr_extraction": "Uchimbaji wa OCR",
+            "transaction_matching": "Ulinganisho wa Muamala",
+            "tax_processing": "Usindikaji wa Kodi",
+            "validation": "Uthibitisho",
+            "aggregation": "Ujumlishaji",
+            "ebs_creation": "Uundaji wa EBS",
+            "exception_handling": "Ushughulikiaji wa Istisnai"
+        },
+        "dashboard": {
+            "title": "Expense Orchestration",
+            "subtitle": "Real-time agent pipeline monitoring and KPIs",
+            "submitted": "Submitted",
+            "matched": "Matched",
+            "pending": "Pending",
+            "successRate": "Success Rate",
+            "recentTitle": "Recent Submissions",
+            "categoryTitle": "Expense by Category",
+            "funnelTitle": "Pipeline Flow"
+        }
+    },
+    "pipeline": {
+        "title": "Agent Pipeline",
+        "subtitle": "7-Stage Orchestration",
+        "stagesTitle": "Hatua za Mchakato",
+        "complete": "zilizokamilika",
+        "failed": "zilizoshindwa",
+        "running": "Inasindika...",
+        "runBtn": "Endesha Mchakato",
+        "resetBtn": "Weka upya na uendeshe tena",
+        "fraudAlert": "Tahadhari ya Udanganyifu",
+        "retry": "Jaribu tena",
+        "upload": {
+            "title": "Dondosha risiti hapa",
+            "hint": "PNG, JPG, au PDF — Max 10MB"
+        },
+        "fields": {
+            "merchant": "Jina la Mfanyabiashara",
+            "merchantPlaceholder": "mfano Hoteli za Hilton",
+            "employeeId": "Kitambulisho cha Mfanyakazi",
+            "cardSuffix": "Nambari 4 za Mwisho"
+        },
+        "errors": {
+            "merchantRequired": "Jina la mfanyabiashara linahitajika"
+        },
+        "idle": {
+            "title": "Tayari kusindika",
+            "desc": "Pakia risiti na uingize jina la mfanyabiashara, kisha bonyeza \"Endesha Mchakato\" kuanza."
+        },
+        "stages": {
+            "ocr": "Uchimbaji wa OCR",
+            "matching": "Ulinganisho wa Muamala",
+            "tax": "Usindikaji wa Kodi",
+            "validation": "Uthibitisho",
+            "aggregation": "Ujumlishaji",
+            "ebs": "Uundaji wa EBS",
+            "exception": "Ushughulikiaji wa Istisnai"
+        },
+        "results": {
+            "title": "Muhtasari wa Mwisho",
+            "extraction": "Uchimbaji wa Risiti",
+            "matching": "Ulinganisho wa Kadi",
+            "validation": "Uthibitisho wa Sera",
+            "ebs": "Uundaji katika Oracle EBS",
+            "reportId": "Kitambulisho cha Ripoti ya Gharama",
+            "exceptions": "Ushughulikiaji wa Istisnai",
+            "ocrComplete": "OCR imesindikwa kwa ufanisi",
+            "singleMatch": "Muamala mmoja umelingana",
+            "riskScore": "Alama ya Hatari"
+        }
+    },
+    "submit": {
+        "title": "Submit Expense",
+        "subtitle": "AI-powered receipt extraction",
+        "uploadTitle": "Dondosha risiti yako hapa",
+        "uploadHint": "PNG, JPG, au PDF — Max 10MB",
+        "changeFile": "Badilisha",
+        "extracting": "Inachimba data ya risiti…",
+        "extractingDesc": "Document AI inachambua risiti yako na kuchimba mfanyabiashara, kiasi, tarehe, na taarifa za kodi.",
+        "receiptDetails": "Maelezo ya Risiti Yaliyochimbwa",
+        "merchant": "Mfanyabiashara",
+        "merchantPlaceholder": "mfano Hoteli za Hilton",
+        "transDate": "Tarehe ya Muamala",
+        "amount": "Kiasi",
+        "taxAmount": "Kiasi cha Kodi",
+        "currency": "Sarafu",
+        "category": "Aina",
+        "categoryPlaceholder": "mfano Malazi, Milo, Usafiri",
+        "cardSuffix": "Nambari 4 za Mwisho",
+        "submitBtn": "Wasilisha Gharama",
+        "submitting": "Inawasilisha...",
+        "success": "Gharama Imewasilishwa!",
+        "successDesc": "Risiti yako imewasilishwa. Mchakato wa CardSync utaisindika hivi karibuni.",
+        "errorRequired": "Mfanyabiashara na kiasi vinahitajika",
+        "ocrFailed": "Uchimbaji wa OCR umeshindwa. Tafadhali jaza sehemu kwa mikono.",
+        "autoExtracted": "Imechimbwa kiotomatiki kutoka kwa risiti",
+        "reviewWarning": "Sehemu {{count}} zinahitaji umakini wako",
+        "reviewGood": "Sehemu zote zimechimbwa kwa uhakika wa juu",
+        "reviewHint": "Uhakika wa jumla: {{score}}% — Kagua na urekebishe sehemu zilizoangaziwa kabla ya kuwasilisha.",
+        "lowConfidenceAlert": "Sehemu zenye rangi nyekundu zina uhakika wa chini wa OCR — tafadhali thibitisha thamani hizi.",
+        "idleTitle": "Pakia risiti kuanza",
+        "idleDesc": "Document AI yetu itachimba kiotomatiki mfanyabiashara, tarehe, kiasi, kodi, na aina. Unaweza kukagua na kuhariri kabla ya kuwasilisha.",
+        "confidence": {
+            "high": "High",
+            "medium": "Medium",
+            "low": "Low"
+        },
+        "ocrProgress": "imetambuliwa",
+        "showRawText": "Onyesha maandishi ya OCR",
+        "hideRawText": "Ficha maandishi ya OCR",
+        "toPipeline": "Submit to Pipeline"
+    }
+}

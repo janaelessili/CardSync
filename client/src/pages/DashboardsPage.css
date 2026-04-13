@@ -1,0 +1,150 @@
+.dash-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.dash-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.kpi-card {
+    padding: 1.25rem;
+}
+
+.kpi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.kpi-icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.kpi-trend {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 20px;
+}
+
+.trend-up {
+    color: var(--success-color);
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.trend-down {
+    color: var(--danger-color);
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.kpi-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.1;
+    margin-bottom: 0.25rem;
+}
+
+.kpi-label {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.dash-main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.dash-visuals {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+@media (max-width: 1200px) {
+    .dash-main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.chart-card {
+    padding: 1.5rem;
+}
+
+.chart-card h3 {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    color: var(--text-primary);
+}
+
+.chart-container {
+    height: 260px;
+}
+
+.table-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.card-header-row {
+    padding: 1.5rem 1.5rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header-row h3 {
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+.view-all-link {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.view-all-link:hover {
+    text-decoration: underline;
+}
+
+.cs-table-container {
+    padding: 0 0 1rem;
+}
+
+@media (max-width: 768px) {
+    .dash-actions {
+        width: 100%;
+        justify-content: stretch;
+    }
+    .dash-actions button {
+        flex: 1;
+    }
+}

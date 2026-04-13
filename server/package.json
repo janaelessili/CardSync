@@ -1,0 +1,31 @@
+{
+    "name": "yourapp-by-micromind-server",
+    "version": "1.0.0",
+    "description": "YourApp by MicroMind - Backend",
+    "main": "src/index.js",
+    "scripts": {
+        "start": "node src/index.js",
+        "dev": "nodemon --watch src src/index.js",
+        "prisma:generate": "prisma generate",
+        "prisma:migrate": "prisma migrate dev",
+        "prisma:seed": "node prisma/seed.js",
+        "prisma:studio": "prisma studio"
+    },
+    "prisma": {
+        "seed": "node prisma/seed.js"
+    },
+    "dependencies": {
+        "@prisma/client": "^5.7.0",
+        "bcrypt": "^5.1.1",
+        "cors": "^2.8.5",
+        "dotenv": "^16.3.1",
+        "express": "^4.18.2",
+        "jsonwebtoken": "^9.0.2",
+        "oracledb": "^6.10.0",
+        "resend": "^6.9.2"
+    },
+    "devDependencies": {
+        "nodemon": "^3.0.2",
+        "prisma": "^5.7.0"
+    }
+}

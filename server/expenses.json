@@ -1,0 +1,70 @@
+[
+  {
+    "id": "1773887540730171",
+    "merchant": "METRO PARKING CITY PARKING SERVICES",
+    "transactionDate": "2006-12-08",
+    "amount": "6.00",
+    "currency": "USD",
+    "category": "Lodging",
+    "status": "CREATED",
+    "expenseReportId": 44121,
+    "report_header_id": 44121,
+    "exceptionType": null,
+    "ocrConfidence": 0.95,
+    "submitter": {
+      "displayName": "Test User"
+    },
+    "createdAt": "2026-03-19T02:32:31.641Z"
+  },
+  {
+    "id": "1773887560719506",
+    "merchant": "METRO PARKING CITY PARKING SERVICES",
+    "transactionDate": "2001-07-26",
+    "amount": "1100.00",
+    "currency": "USD",
+    "category": "Lodging",
+    "status": "CREATED",
+    "expenseReportId": 44121,
+    "report_header_id": 44121,
+    "exceptionType": null,
+    "ocrConfidence": 0.95,
+    "submitter": {
+      "displayName": "Test User"
+    },
+    "createdAt": "2026-03-19T02:32:56.105Z"
+  },
+  {
+    "id": "1773887587930876",
+    "merchant": "METRO PARKING CITY PARKING SERVICES",
+    "transactionDate": "2001-07-26",
+    "amount": "123.88",
+    "currency": "USD",
+    "category": "General",
+    "status": "EXCEPTION",
+    "expenseReportId": null,
+    "report_header_id": null,
+    "exceptionType": "SECURITY_ALERT",
+    "ocrConfidence": 0.95,
+    "submitter": {
+      "displayName": "Test User"
+    },
+    "createdAt": "2026-03-19T02:33:10.418Z"
+  },
+  {
+    "id": "1773887604656532",
+    "merchant": "METRO PARKING CITY PARKING SERVICES",
+    "transactionDate": "2026-03-15",
+    "amount": "9999.99",
+    "currency": "USD",
+    "category": "General",
+    "status": "EXCEPTION",
+    "expenseReportId": null,
+    "report_header_id": null,
+    "exceptionType": "SECURITY_ALERT",
+    "ocrConfidence": 0.95,
+    "submitter": {
+      "displayName": "Test User"
+    },
+    "createdAt": "2026-03-19T02:33:27.078Z"
+  }
+]

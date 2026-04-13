@@ -1,0 +1,192 @@
+.pipeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+    gap: 1.5rem;
+}
+
+.pipeline-controls {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.pipeline-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto 4rem;
+}
+
+.pipeline-card-wrapper {
+    position: relative;
+    opacity: 0.6;
+    transform: translateY(10px);
+    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.pipeline-card-wrapper.active,
+.pipeline-card-wrapper.success,
+.pipeline-card-wrapper.failed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.pipeline-step-card {
+    padding: 1.25rem;
+    border-left: 4px solid var(--border);
+    transition: all 0.3s ease;
+}
+
+.pipeline-card-wrapper.running .pipeline-step-card { border-left-color: var(--primary); box-shadow: 0 0 20px rgba(224,170,62,0.1); }
+.pipeline-card-wrapper.success .pipeline-step-card { border-left-color: var(--success-color); }
+.pipeline-card-wrapper.failed .pipeline-step-card { border-left-color: var(--danger-color); }
+.pipeline-card-wrapper.skipped .pipeline-step-card { border-left-color: var(--text-muted); opacity: 0.5; }
+
+.step-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    position: relative;
+}
+
+.step-number {
+    width: 28px;
+    height: 28px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--text-muted);
+}
+
+.pipeline-card-wrapper.success .step-number { background: var(--success-color); color: #fff; border-color: var(--success-color); }
+.pipeline-card-wrapper.active .step-number { background: var(--primary); color: #000; border-color: var(--primary); }
+
+.step-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+}
+
+.pipeline-card-wrapper.active .step-icon { color: var(--primary); background: rgba(224,170,62,0.08); }
+
+.step-info { flex: 1; }
+.step-info h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+
+.step-status {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.status-text { font-size: 0.625rem; font-weight: 800; letter-spacing: 0.05em; }
+.status-text.pending { color: var(--text-muted); }
+.status-text.running { color: var(--primary); }
+.status-text.success { color: var(--success-color); }
+.status-text.failed { color: var(--danger-color); }
+
+.json-toggle {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: all 0.2s;
+}
+
+.json-toggle:hover { background: rgba(255,255,255,0.06); color: var(--primary); border-color: var(--primary); }
+
+.step-progress-bar {
+    height: 3px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 3px;
+    margin-top: 1.25rem;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 30%;
+    background: var(--primary);
+    position: absolute;
+    animation: slide-progress 1.5s infinite ease-in-out;
+}
+
+@keyframes slide-progress {
+    0% { left: -30%; }
+    100% { left: 100%; }
+}
+
+.step-summary { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05); }
+.summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+.summary-item { display: flex; flex-direction: column; gap: 0.125rem; }
+.summary-label { font-size: 0.6875rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+.summary-value { font-size: 0.8125rem; color: var(--text-primary); }
+
+.step-json-view { margin-top: 1.25rem; background: #000; padding: 1.25rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); }
+.step-json-view pre { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--primary); margin: 0; overflow-x: auto; }
+
+.step-connector { width: 2px; height: 1.5rem; background: var(--border); margin: 0 0 0 1.25rem; transition: background 0.5s; }
+.step-connector.filled { background: var(--success-color); }
+
+.pipeline-modal-overlay {
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(8px);
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.multi-match-modal { max-width: 500px; width: 90%; padding: 2rem; border: 1px solid var(--primary); }
+.modal-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.match-list { display: flex; flex-direction: column; gap: 0.75rem; margin: 1.5rem 0 2rem; }
+.match-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.match-item:hover { border-color: var(--primary); background: rgba(224,170,62,0.05); }
+.match-item.selected { border-color: var(--success-color); background: rgba(16,185,129,0.05); }
+.match-trx-info { flex: 1; }
+.match-merchant { font-weight: 700; font-size: 0.9375rem; margin-bottom: 0.125rem; }
+.match-meta { font-size: 0.75rem; color: var(--text-muted); }
+.match-amount { font-weight: 800; color: var(--text-primary); font-size: 1rem; }
+
+.modal-actions { display: flex; justify-content: flex-end; gap: 0.75rem; }
+
+.fade-in { animation: fadeIn 0.3s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+.icon-success { color: var(--success-color); }
+.icon-danger { color: var(--danger-color); }
+.icon-gold { color: var(--primary); }
+.icon-muted { color: var(--text-muted); }
+.icon-spin { animation: spin 1.5s linear infinite; color: var(--primary); }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
